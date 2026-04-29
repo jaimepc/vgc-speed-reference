@@ -10,40 +10,39 @@
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --bg: #f9f8f6;
-      --surface: #ffffff;
-      --surface2: #f4f3f0;
-      --border: #e8e6e1;
-      --border2: #d4d1ca;
-      --text: #1a1916;
-      --text2: #6b6860;
-      --text3: #a09d98;
-      --blue: #2563eb;
-      --blue-bg: #eff6ff;
-      --blue-border: #bfdbfe;
-      --blue-text: #1d4ed8;
-      --green: #16a34a;
-      --green-bg: #f0fdf4;
-      --red: #dc2626;
-      --amber: #d97706;
-      --amber-bg: #fffbeb;
-      --radius-sm: 6px;
-      --radius: 10px;
-      --radius-lg: 14px;
+      --bg: #f9f8f6; --surface: #ffffff; --surface2: #f4f3f0;
+      --border: #e8e6e1; --border2: #d4d1ca;
+      --text: #1a1916; --text2: #6b6860; --text3: #a09d98;
+      --blue: #2563eb; --blue-bg: #eff6ff; --blue-border: #bfdbfe; --blue-text: #1d4ed8;
+      --green: #16a34a; --green-bg: #f0fdf4;
+      --red: #dc2626; --amber: #d97706; --amber-bg: #fffbeb;
+      --radius-sm: 6px; --radius: 10px; --radius-lg: 14px;
       --shadow: 0 1px 3px rgba(0,0,0,0.07), 0 1px 2px rgba(0,0,0,0.04);
+      --header-h: 56px; --footer-h: 44px;
+      /* Comparison table shows 4 rows, top table shows 12 rows */
+      --row-h: 40px;
+      --cmp-rows: 4;
+      --top-rows: 12;
+    }
+
+    /* No page scroll — all scrolling inside panels */
+    html, body {
+      height: 100%; overflow: hidden;
     }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg); color: var(--text);
-      min-height: 100vh; font-size: 14px; line-height: 1.5;
+      font-size: 14px; line-height: 1.5;
+      display: flex; flex-direction: column;
     }
 
-    /* Header */
+    /* ── Header ── */
     .app-header {
+      flex-shrink: 0; height: var(--header-h);
       background: var(--surface); border-bottom: 1px solid var(--border);
-      padding: 0 2%; position: sticky; top: 0; z-index: 200; box-shadow: var(--shadow);
+      padding: 0 2%; box-shadow: var(--shadow);
+      display: flex; align-items: center;
     }
-    .app-header-inner { display: flex; align-items: center; height: 56px; }
     .app-logo { display: flex; align-items: center; gap: 10px; }
     .app-logo-icon {
       width: 32px; height: 32px; background: var(--blue);
@@ -51,32 +50,46 @@
     }
     .app-logo-icon svg { width: 18px; height: 18px; }
     .app-logo-title { font-size: 15px; font-weight: 600; color: var(--text); letter-spacing: -0.2px; }
-    .app-logo-sub { font-size: 11px; color: var(--text3); }
-
-    /* Main layout */
-    .app-body { padding: 24px 2% 0; display: flex; gap: 2%; align-items: flex-start; }
-
-    /* Left — 58% — sticky */
-    .left-panel {
-      flex: 0 0 58%; position: sticky; top: 68px;
-      max-height: calc(100vh - 80px); overflow-y: auto;
-      padding-bottom: 32px; scrollbar-width: thin; scrollbar-color: var(--border2) transparent;
+    .app-logo-sub { font-size: 11px; color: var(--text3); display: flex; align-items: center; gap: 5px; margin-top: 1px; }
+    /* Regulation badge — highlighted */
+    .reg-badge {
+      font-size: 10px; font-weight: 700; padding: 2px 8px;
+      border-radius: 20px; background: #2563eb; color: #fff;
+      letter-spacing: 0.04em; text-transform: uppercase;
     }
-    .left-panel::-webkit-scrollbar { width: 4px; }
-    .left-panel::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
 
-    /* Right — 38% */
-    .right-panel { flex: 0 0 38%; min-width: 0; padding-bottom: 32px; }
+    /* ── Main: fills height between header and footer ── */
+    .app-body {
+      flex: 1; min-height: 0;
+      padding: 14px 2%;
+      display: flex; gap: 2%;
+      overflow: hidden;
+    }
+
+    /* ── Left panel — 58% — fixed height, internal scroll ── */
+    .left-panel {
+      flex: 0 0 58%; min-height: 0;
+      display: flex; flex-direction: column; gap: 0;
+      overflow: hidden;
+    }
+
+    /* ── Right panel — 38% ── */
+    .right-panel {
+      flex: 0 0 38%; min-height: 0;
+      display: flex; flex-direction: column;
+      overflow: hidden;
+    }
 
     .sec-lbl {
+      flex-shrink: 0;
       font-size: 11px; font-weight: 600; color: var(--text3);
-      text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px;
+      text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px;
     }
 
     /* Search */
-    .search-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .search-row { flex-shrink: 0; display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
     .search-input {
-      flex: 1; padding: 8px 14px; font-size: 13px; font-family: inherit;
+      flex: 1; padding: 7px 12px; font-size: 13px; font-family: inherit;
       border-radius: var(--radius); border: 1px solid var(--border2);
       background: var(--surface); color: var(--text); outline: none;
       transition: border-color .15s, box-shadow .15s;
@@ -85,14 +98,27 @@
     .search-input::placeholder { color: var(--text3); }
     .cnt { font-size: 12px; color: var(--text3); white-space: nowrap; }
 
-    /* Tables */
+    /* Table cards */
     .tbl-card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius-lg); overflow: hidden;
-      box-shadow: var(--shadow); margin-bottom: 20px; overflow-x: auto;
+      box-shadow: var(--shadow);
+      display: flex; flex-direction: column; flex-shrink: 0;
     }
+    /* Top pokemon table — expands to fill remaining space */
+    .tbl-card.top-tbl { flex: 1; min-height: 0; }
+
+    .tbl-scroll {
+      overflow-y: auto; overflow-x: auto;
+      flex: 1; min-height: 0;
+      scrollbar-width: thin; scrollbar-color: var(--border2) transparent;
+    }
+    .tbl-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+    .tbl-scroll::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+
     table { border-collapse: collapse; width: 100%; white-space: nowrap; }
     thead th {
+      position: sticky; top: 0; z-index: 2;
       padding: 8px 10px; font-size: 10px; font-weight: 600; color: var(--text3);
       text-transform: uppercase; letter-spacing: .06em;
       background: var(--surface2); border-bottom: 1px solid var(--border); text-align: center;
@@ -103,58 +129,56 @@
     tbody tr.alt { background: #fdfcfb; }
     tbody tr:hover td { background: var(--blue-bg); }
     tbody tr.hid { display: none; }
-    td { padding: 8px 10px; color: var(--text); text-align: center; vertical-align: middle; }
+    td { padding: 7px 10px; color: var(--text); text-align: center; vertical-align: middle; }
     td.tl { text-align: left; }
 
     /* Pokémon cell */
-    .pcell { display: flex; align-items: center; gap: 8px; }
+    .pcell { display: flex; align-items: center; gap: 7px; }
     .rnk {
-      width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+      width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center;
       font-size: 10px; font-weight: 600; background: var(--surface2); color: var(--text3);
     }
     .r1 { background: #FAC775; color: #633806; }
     .r2 { background: #D3D1C7; color: #2C2C2A; }
     .r3 { background: #F0997B; color: #4A1B0C; }
-    .pinfo { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
-    .pnm { font-weight: 600; font-size: 13px; color: var(--blue-text); text-decoration: none; flex-shrink: 0; }
+    .pinfo { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; min-width: 0; }
+    .pnm { font-weight: 600; font-size: 12px; color: var(--blue-text); text-decoration: none; flex-shrink: 0; }
     .pnm:hover { text-decoration: underline; }
 
-    /* Tags — all inline */
+    /* Tags */
     .vtag {
       font-size: 10px; padding: 1px 6px; border-radius: 20px;
       white-space: nowrap; display: inline-block; font-weight: 500; flex-shrink: 0;
     }
-    .va { background: var(--amber-bg); color: var(--amber); border: 1px solid #fde68a; }
-    .vn { background: var(--surface2); color: var(--text3); border: 1px solid var(--border); }
+    /* Mega = blue */
     .vm { background: var(--blue-bg); color: var(--blue-text); border: 1px solid var(--blue-border); }
-    .vspeed { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    /* Variant label (Unburden, Swift Swim, Adaptability) = grey */
+    .vv { background: var(--surface2); color: var(--text2); border: 1px solid var(--border); }
+    /* Ability pill — always grey; orange ONLY when weather active and applies to THIS row */
+    .ab { font-size: 10px; padding: 1px 6px; border-radius: 20px; white-space: nowrap;
+          display: inline-block; font-weight: 500; flex-shrink: 0;
+          background: var(--surface2); color: var(--text2); border: 1px solid var(--border); }
+    .ab.wa { background: var(--amber-bg); color: var(--amber); border: 1px solid #fde68a; }
 
     .uso {
-      font-size: 11px; padding: 2px 7px; border-radius: 20px;
-      background: var(--green-bg); color: var(--green); font-weight: 600;
-      border: 1px solid #bbf7d0;
-    }
-    .boosted-label {
-      font-size: 10px; color: var(--blue-text); font-weight: 500;
-      background: var(--blue-bg); padding: 1px 5px; border-radius: 4px;
+      font-size: 11px; padding: 2px 6px; border-radius: 20px;
+      background: var(--green-bg); color: var(--green); font-weight: 600; border: 1px solid #bbf7d0;
     }
 
-    /* Buttons */
+    /* Add / Remove buttons */
     .add-btn {
-      width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+      width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0;
       border: 1.5px solid #16a34a; background: transparent; color: #16a34a;
-      font-size: 16px; line-height: 1; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      transition: all .12s; padding-bottom: 1px;
+      font-size: 15px; line-height: 1; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; transition: all .12s; padding-bottom: 1px;
     }
     .add-btn:hover, .add-btn.added { background: #16a34a; color: #fff; }
     .rem-btn {
-      width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+      width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0;
       border: 1.5px solid var(--red); background: transparent; color: var(--red);
-      font-size: 18px; line-height: 1; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      transition: all .12s; padding-bottom: 1px;
+      font-size: 17px; line-height: 1; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; transition: all .12s; padding-bottom: 1px;
     }
     .rem-btn:hover { background: var(--red); color: #fff; }
 
@@ -167,30 +191,26 @@
 
     /* Filter card */
     .filter-card {
+      flex-shrink: 0;
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius-lg); padding: 16px 18px;
-      margin-bottom: 20px; box-shadow: var(--shadow);
+      border-radius: var(--radius-lg); padding: 13px 16px;
+      margin-bottom: 10px; box-shadow: var(--shadow);
     }
-    .filter-top {
-      display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;
-    }
+    .filter-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
     .filter-title { font-size: 13px; font-weight: 600; color: var(--text); }
-    .filter-hint-wrap { display: flex; align-items: center; gap: 10px; }
-    .filter-hint { font-size: 12px; color: var(--text3); font-style: italic; max-width: 260px; text-align: right; }
+    .filter-hint-wrap { display: flex; align-items: center; gap: 8px; }
+    .filter-hint { font-size: 11px; color: var(--text3); font-style: italic; }
     .reset-btn {
-      font-size: 12px; padding: 4px 12px; border-radius: var(--radius-sm);
+      font-size: 11px; padding: 3px 10px; border-radius: var(--radius-sm);
       border: 1px solid var(--border2); background: var(--surface2);
       color: var(--text2); cursor: pointer; font-family: inherit; transition: all .12s;
     }
     .reset-btn:hover { background: var(--border); }
-    .filter-groups { display: flex; flex-direction: column; gap: 9px; }
-    .filter-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-    .frow-lbl {
-      font-size: 10px; color: var(--text3); min-width: 52px;
-      text-transform: uppercase; letter-spacing: .06em; font-weight: 600;
-    }
+    .filter-groups { display: flex; flex-direction: column; gap: 8px; }
+    .filter-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .frow-lbl { font-size: 10px; color: var(--text3); min-width: 54px; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
     .fb {
-      font-size: 12px; padding: 4px 13px; border-radius: 20px;
+      font-size: 11px; padding: 4px 12px; border-radius: 20px;
       border: 1px solid var(--border2); background: var(--surface2);
       color: var(--text2); cursor: pointer; font-family: inherit;
       transition: all .12s; user-select: none; font-weight: 500;
@@ -202,70 +222,62 @@
       box-shadow: 0 1px 3px rgba(37,99,235,.3);
     }
 
-    /* Stat Stage control */
-    .stat-stage-row {
-      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-    }
-    .stat-stage-label { font-size: 12px; font-weight: 500; color: var(--text2); }
+    /* Stat Stage */
     .stage-control {
-      display: flex; align-items: center; gap: 0;
-      border: 1px solid var(--border2); border-radius: var(--radius);
-      overflow: hidden; background: var(--surface);
+      display: flex; align-items: center;
+      border: 1px solid var(--border2); border-radius: var(--radius); overflow: hidden; background: var(--surface);
     }
     .stage-btn {
-      width: 30px; height: 30px; border: none; background: var(--surface2);
-      color: var(--text2); font-size: 16px; cursor: pointer; font-family: inherit;
-      display: flex; align-items: center; justify-content: center;
-      transition: all .12s; user-select: none; line-height: 1;
+      width: 28px; height: 28px; border: none; background: var(--surface2);
+      color: var(--text2); font-size: 16px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; transition: all .12s; user-select: none;
     }
     .stage-btn:hover { background: var(--border); color: var(--text); }
     .stage-btn:disabled { opacity: .3; cursor: not-allowed; }
     .stage-val {
-      min-width: 44px; text-align: center; font-size: 13px; font-weight: 600;
-      color: var(--text); padding: 0 6px; border-left: 1px solid var(--border2);
-      border-right: 1px solid var(--border2); line-height: 30px;
+      min-width: 40px; text-align: center; font-size: 13px; font-weight: 600; color: var(--text);
+      padding: 0 4px; border-left: 1px solid var(--border2); border-right: 1px solid var(--border2); line-height: 28px;
     }
     .stage-val.positive { color: var(--green); }
     .stage-val.negative { color: var(--red); }
-    .stage-mult { font-size: 12px; color: var(--text3); font-style: italic; }
+    .stage-mult { font-size: 11px; color: var(--text3); font-style: italic; }
 
     /* Legend */
     .legend {
-      display: flex; gap: 10px; flex-wrap: wrap; font-size: 12px;
-      color: var(--text2); margin-bottom: 16px; align-items: center;
+      flex-shrink: 0;
+      display: flex; gap: 10px; flex-wrap: wrap; font-size: 11px;
+      color: var(--text2); margin-bottom: 10px; align-items: center;
     }
     .legend-sep { color: var(--border2); }
 
-    /* Comparison */
-    .cmp-header {
-      display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;
-    }
+    /* Comparison section */
+    .cmp-section { flex-shrink: 0; }
+    .cmp-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
     .cmp-empty {
-      padding: 22px; text-align: center; color: var(--text3); font-size: 13px;
-      border: 2px dashed var(--border2); border-radius: var(--radius-lg);
-      background: var(--surface); margin-bottom: 20px;
+      padding: 16px; text-align: center; color: var(--text3); font-size: 12px;
+      border: 2px dashed var(--border2); border-radius: var(--radius-lg); background: var(--surface);
     }
-    .cmp-empty-icon { font-size: 22px; margin-bottom: 6px; opacity: .4; }
+    .cmp-empty-icon { font-size: 20px; margin-bottom: 4px; opacity: .4; }
     .clear-cmp {
-      font-size: 12px; padding: 4px 12px; border-radius: var(--radius-sm);
+      font-size: 11px; padding: 3px 10px; border-radius: var(--radius-sm);
       border: 1px solid var(--border2); background: transparent;
       color: var(--text3); cursor: pointer; font-family: inherit; transition: all .12s;
     }
     .clear-cmp:hover { color: var(--red); border-color: var(--red); }
 
+    /* Note */
     .note {
-      font-size: 12px; color: var(--text3); line-height: 1.8;
-      padding: 12px 14px; background: var(--surface2);
-      border-radius: var(--radius); border: 1px solid var(--border);
+      flex-shrink: 0;
+      font-size: 11px; color: var(--text3); line-height: 1.7;
+      padding: 10px 12px; background: var(--surface2);
+      border-radius: var(--radius); border: 1px solid var(--border); margin-top: 10px;
     }
 
     /* Footer */
     .app-footer {
+      flex-shrink: 0; height: var(--footer-h);
       border-top: 1px solid var(--border); background: var(--surface);
-      padding: 14px 2%; margin-top: 8px;
-    }
-    .app-footer-inner {
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      padding: 0 2%; display: flex; align-items: center; justify-content: space-between;
     }
     .footer-author { font-size: 12px; color: var(--text2); font-weight: 500; }
     .footer-powered { font-size: 12px; color: var(--text3); display: flex; align-items: center; gap: 6px; }
@@ -276,44 +288,36 @@
 
     /* ── RESPONSIVE ── */
     @media (max-width: 860px) {
-      .app-body { flex-direction: column-reverse; padding: 16px 4% 0; gap: 0; }
-      .left-panel {
-        flex: none; width: 100%; position: static;
-        max-height: none; overflow-y: visible; padding-bottom: 8px; order: 2;
-      }
-      .right-panel { flex: none; width: 100%; padding-bottom: 0; order: 1; }
-      .app-header { padding: 0 4%; }
-      .app-footer { padding: 12px 4%; }
+      html, body { overflow: auto; height: auto; }
+      .app-body { flex-direction: column; padding: 12px 4%; gap: 16px; overflow: visible; }
+      .left-panel, .right-panel { flex: none; width: 100%; overflow: visible; }
+      .tbl-card.top-tbl { flex: none; }
+      .tbl-scroll { max-height: 480px; }
     }
     @media (max-width: 480px) {
-      .app-logo-sub { display: none; }
-      .filter-top { flex-direction: column; align-items: flex-start; gap: 6px; }
-      .filter-hint-wrap { width: 100%; justify-content: space-between; }
-      .filter-hint { text-align: left; }
-      .fb { font-size: 11px; padding: 4px 10px; }
-      thead th { padding: 7px 8px; font-size: 9px; }
-      td { padding: 7px 8px; }
-      .pnm { font-size: 12px; }
-      .rnk { width: 20px; height: 20px; font-size: 9px; }
-      .stage-btn { width: 26px; height: 26px; font-size: 14px; }
-      .stage-val { min-width: 36px; font-size: 12px; line-height: 26px; }
+      .app-logo-sub .reg-sep { display: none; }
+      .fb { font-size: 10px; padding: 3px 9px; }
+      thead th { padding: 6px 8px; }
+      td { padding: 6px 8px; }
     }
   </style>
 </head>
 <body>
 
 <header class="app-header">
-  <div class="app-header-inner">
-    <div class="app-logo">
-      <div class="app-logo-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round">
-          <circle cx="12" cy="12" r="9"/>
-          <path d="M3 12h18M12 3a10 10 0 0 1 0 18M12 3a10 10 0 0 0 0 18"/>
-        </svg>
-      </div>
-      <div>
-        <div class="app-logo-title">VGC Speed Reference</div>
-        <div class="app-logo-sub">Pokémon Champions 2026 · Regulation M-A</div>
+  <div class="app-logo">
+    <div class="app-logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M3 12h18M12 3a10 10 0 0 1 0 18M12 3a10 10 0 0 0 0 18"/>
+      </svg>
+    </div>
+    <div>
+      <div class="app-logo-title">VGC Speed Reference</div>
+      <div class="app-logo-sub">
+        Pokémon Champions 2026
+        <span class="reg-sep">·</span>
+        <span class="reg-badge">Regulation M-A</span>
       </div>
     </div>
   </div>
@@ -321,7 +325,7 @@
 
 <main class="app-body">
 
-  <!-- LEFT: sticky — filters + comparison -->
+  <!-- LEFT: filters + comparison -->
   <div class="left-panel">
 
     <div class="filter-card">
@@ -351,14 +355,12 @@
         </div>
         <div class="filter-row">
           <span class="frow-lbl">Stat Stage</span>
-          <div class="stat-stage-row">
-            <div class="stage-control">
-              <button class="stage-btn" id="stage-minus" onclick="changeStage(-1)">−</button>
-              <div class="stage-val" id="stage-display">0</div>
-              <button class="stage-btn" id="stage-plus" onclick="changeStage(+1)">+</button>
-            </div>
-            <span class="stage-mult" id="stage-mult-label">no change</span>
+          <div class="stage-control">
+            <button class="stage-btn" id="stage-minus" onclick="changeStage(-1)">−</button>
+            <div class="stage-val" id="stage-display">0</div>
+            <button class="stage-btn" id="stage-plus" onclick="changeStage(+1)">+</button>
           </div>
+          <span class="stage-mult" id="stage-mult-label">no change</span>
         </div>
       </div>
     </div>
@@ -366,199 +368,172 @@
     <div class="legend">
       <span style="color:#bbb">0 EV</span>
       <span style="color:#6b6860">16 EV</span>
-      <span style="font-weight:600;color:#1a1916">252 EV</span>
+      <span style="font-weight:600;color:#1a1916">32 EV</span>
       <span class="legend-sep">|</span>
       <span style="color:#16a34a;font-weight:600">+Nature</span>
       <span style="color:#dc2626;font-weight:600">−Nature</span>
       <span>Neutral</span>
       <span class="legend-sep">|</span>
-      <span class="vtag vspeed" style="font-size:10px">blue = speed ability</span>
+      <span style="font-size:11px;color:var(--amber);font-weight:500">orange = weather ability active</span>
     </div>
 
-    <div class="cmp-header">
-      <div class="sec-lbl" style="margin-bottom:0">Comparison</div>
-      <button class="clear-cmp" onclick="clearCmp()">Clear all</button>
-    </div>
+    <div class="cmp-section">
+      <div class="cmp-header">
+        <div class="sec-lbl" style="margin-bottom:0">Comparison</div>
+        <button class="clear-cmp" onclick="clearCmp()">Clear all</button>
+      </div>
 
-    <div id="cmp-empty" class="cmp-empty">
-      <div class="cmp-empty-icon">+</div>
-      <div>Click + on any Pokémon to compare speeds</div>
-    </div>
+      <div id="cmp-empty" class="cmp-empty">
+        <div class="cmp-empty-icon">+</div>
+        <div>Click + on any Pokémon to compare speeds</div>
+      </div>
 
-    <div class="tbl-card" id="cmp-wrap" style="display:none">
-      <table>
-        <thead>
-          <tr>
-            <th class="tl" style="min-width:175px">Pokémon</th>
-            <th colspan="3">Neutral</th>
-            <th colspan="3">+Nature</th>
-            <th colspan="3">−Nature</th>
-          </tr>
-          <tr>
-            <th class="tl"></th>
-            <th style="color:#bbb;min-width:34px">0</th><th style="color:#888;min-width:34px">16</th><th style="min-width:34px">252</th>
-            <th style="color:#bbb;min-width:34px">0</th><th style="color:#888;min-width:34px">16</th><th style="min-width:34px">252</th>
-            <th style="color:#bbb;min-width:34px">0</th><th style="color:#888;min-width:34px">16</th><th style="min-width:34px">252</th>
-          </tr>
-        </thead>
-        <tbody id="cmp-body"></tbody>
-      </table>
+      <!-- Fixed-height comparison table: ~4 rows visible, then scrolls -->
+      <div class="tbl-card" id="cmp-wrap" style="display:none; max-height:220px;">
+        <div class="tbl-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th class="tl" style="min-width:165px">Pokémon</th>
+                <th colspan="3">Neutral</th>
+                <th colspan="3">+Nature</th>
+                <th colspan="3">−Nature</th>
+              </tr>
+              <tr>
+                <th class="tl"></th>
+                <th style="color:#bbb;min-width:32px">0</th><th style="color:#888;min-width:32px">16</th><th style="min-width:32px">32</th>
+                <th style="color:#bbb;min-width:32px">0</th><th style="color:#888;min-width:32px">16</th><th style="min-width:32px">32</th>
+                <th style="color:#bbb;min-width:32px">0</th><th style="color:#888;min-width:32px">16</th><th style="min-width:32px">32</th>
+              </tr>
+            </thead>
+            <tbody id="cmp-body"></tbody>
+          </table>
+        </div>
+      </div>
     </div>
 
     <div class="note">
-      Weather ×2 applies only to Pokémon with the matching ability (shown in blue).<br>
+      Weather ×2 applies only to Pokémon with the matching ability (highlighted orange).<br>
       All others show base speed for fair side-by-side comparison.<br>
-      Stat Stage: each step ×(2+n)/2 for boosts, ×2/(2+|n|) for drops (standard Pokémon formula).
+      Stat Stage: ×(2+n)/2 for boosts · ×2/(2+|n|) for drops (standard Pokémon formula).
     </div>
 
   </div>
 
-  <!-- RIGHT: top Pokémon -->
+  <!-- RIGHT: top pokémon list -->
   <div class="right-panel">
     <div class="sec-lbl">Top Pokémon</div>
     <div class="search-row">
       <input class="search-input" type="text" id="search" placeholder="Search Pokémon..." oninput="filterTop()">
       <span class="cnt" id="cnt"></span>
     </div>
-    <div class="tbl-card">
-      <table>
-        <thead><tr>
-          <th class="tl" style="min-width:190px">Pokémon</th>
-          <th>Usage</th>
-        </tr></thead>
-        <tbody id="top-body"></tbody>
-      </table>
+    <!-- Fills remaining height, scrolls internally -->
+    <div class="tbl-card top-tbl">
+      <div class="tbl-scroll">
+        <table>
+          <thead><tr>
+            <th class="tl" style="min-width:185px">Pokémon</th>
+            <th>Usage</th>
+          </tr></thead>
+          <tbody id="top-body"></tbody>
+        </table>
+      </div>
     </div>
   </div>
 
 </main>
 
 <footer class="app-footer">
-  <div class="app-footer-inner">
-    <span class="footer-author">Created by <strong>Jaime Padrón</strong></span>
-    <div class="footer-powered">Powered by <span class="footer-claude">✦ Claude</span></div>
-  </div>
+  <span class="footer-author">Created by <strong>Jaime Padrón</strong></span>
+  <div class="footer-powered">Powered by <span class="footer-claude">✦ Claude</span></div>
 </footer>
 
 <script>
-// ── Constants ──────────────────────────────────────────────
-const EVS = [0,16,252];
+const EVS = [0,16,252]; // internal calc uses 252 EVs = floor(252/4)=63
+const EV_LABELS = ['0','16','32']; // display labels (bug fix #4)
 const NATS = [{m:1.0,nc:'e2'},{m:1.1,nc:'pos'},{m:0.9,nc:'neg'}];
 const WEATHER_MODS = ['ar','ll','sol','nv'];
-const WEATHER_NAMES = {ar:'Sand Rush',ll:'Swift Swim',sol:'Chlorophyll',nv:'Slush Rush'};
 const MOD_NAMES = {
   base:'Base speed', sc:'Choice Scarf ×1.5', tw:'Tailwind ×2',
   ar:'Sand Rush ×2', ll:'Swift Swim ×2', sol:'Chlorophyll ×2', nv:'Slush Rush ×2'
 };
 
-// ── State ──────────────────────────────────────────────────
 let activeMods = new Set(['base']);
 let cmpSet = new Set();
-let statStage = 0; // -6 to +6
+let statStage = 0;
 
-// ── Speed formula ──────────────────────────────────────────
-// Stat Stage multiplier: positive = (2+n)/2, negative = 2/(2+|n|)
 function stageMult(n) {
-  if(n === 0) return 1;
-  if(n > 0) return (2 + n) / 2;
-  return 2 / (2 + Math.abs(n));
+  if(n===0) return 1;
+  return n>0 ? (2+n)/2 : 2/(2+Math.abs(n));
 }
 
+// EVS[2]=252 internally gives max EV calc (floor(252/4)=63 stat points)
 function spd(base, ev, nat, mult) {
   return Math.floor(Math.floor((Math.floor((2*base+31+Math.floor(ev/4))*50/100)+5)*nat)*mult);
 }
-
-function spdWithStage(base, ev, nat, mult) {
-  const raw = spd(base, ev, nat, mult);
-  return Math.floor(raw * stageMult(statStage));
+function spdFinal(base, ev, nat, mult) {
+  return Math.floor(spd(base,ev,nat,mult) * stageMult(statStage));
 }
 
-// ── Data ───────────────────────────────────────────────────
-// Each row has:
-//   label: shown as inline tag (null = no tag)
-//   tag: CSS class for the label color
-//   ability: single ability name shown inline (null = none)
-//   abilityIsSpeed: true = blue pill style
-//   weatherAbility: which weather mod key doubles this row's speed
-//   unburden: doubles speed at base level
+// DATA: each row has ONE ability shown inline (no duplicates)
+// ability: name of the single ability for this row (null = omit)
+// weatherAbility: which weather mod key doubles this row
+// unburden: multiplies base by 2
 const DATA = [
   {rank:1, name:'Sneasler', uso:'51.30%', wiki:'https://www.wikidex.net/wiki/Sneasler', rows:[
-    {id:'sneasler-n', label:null, tag:null, spe:120, unburden:false, weatherAbility:null,
-     ability:'Poison Touch', abilityIsSpeed:false},
-    {id:'sneasler-u', label:'Unburden', tag:'va', spe:120, unburden:true, weatherAbility:null,
-     ability:'Unburden', abilityIsSpeed:true}
+    {id:'sneasler-n', varLabel:null, isMega:false, spe:120, unburden:false, weatherAbility:null, ability:'Poison Touch'},
+    {id:'sneasler-u', varLabel:'Unburden', isMega:false, spe:120, unburden:true, weatherAbility:null, ability:'Unburden'}
   ]},
   {rank:2, name:'Garchomp', uso:'41.08%', wiki:'https://www.wikidex.net/wiki/Garchomp', rows:[
-    {id:'garchomp', label:null, tag:null, spe:102, unburden:false, weatherAbility:null,
-     ability:'Rough Skin', abilityIsSpeed:false}
+    {id:'garchomp', varLabel:null, isMega:false, spe:102, unburden:false, weatherAbility:null, ability:'Rough Skin'}
   ]},
   {rank:3, name:'Incineroar', uso:'39.35%', wiki:'https://www.wikidex.net/wiki/Incineroar', rows:[
-    {id:'incineroar', label:null, tag:null, spe:60, unburden:false, weatherAbility:null,
-     ability:'Intimidate', abilityIsSpeed:false}
+    {id:'incineroar', varLabel:null, isMega:false, spe:60, unburden:false, weatherAbility:null, ability:'Intimidate'}
   ]},
   {rank:4, name:'Kingambit', uso:'31.05%', wiki:'https://www.wikidex.net/wiki/Kingambit', rows:[
-    {id:'kingambit', label:null, tag:null, spe:50, unburden:false, weatherAbility:null,
-     ability:'Defiant', abilityIsSpeed:false}
+    {id:'kingambit', varLabel:null, isMega:false, spe:50, unburden:false, weatherAbility:null, ability:'Defiant'}
   ]},
   {rank:5, name:'Basculegion', uso:'27.74%', wiki:'https://www.wikidex.net/wiki/Basculegion', rows:[
-    {id:'basc-a', label:'Adaptability', tag:'vn', spe:78, unburden:false, weatherAbility:null,
-     ability:'Adaptability', abilityIsSpeed:false},
-    {id:'basc-s', label:'Swift Swim', tag:'va', spe:78, unburden:false, weatherAbility:'ll',
-     ability:'Swift Swim', abilityIsSpeed:true}
+    {id:'basc-a', varLabel:'Adaptability', isMega:false, spe:78, unburden:false, weatherAbility:null, ability:'Adaptability'},
+    {id:'basc-s', varLabel:'Swift Swim', isMega:false, spe:78, unburden:false, weatherAbility:'ll', ability:'Swift Swim'}
   ]},
   {rank:6, name:'Sinistcha', uso:'26.69%', wiki:'https://www.wikidex.net/wiki/Sinistcha', rows:[
-    {id:'sinistcha', label:null, tag:null, spe:70, unburden:false, weatherAbility:null,
-     ability:'Hospitality', abilityIsSpeed:false}
+    {id:'sinistcha', varLabel:null, isMega:false, spe:70, unburden:false, weatherAbility:null, ability:'Hospitality'}
   ]},
   {rank:7, name:'Aerodactyl', uso:'25.12%', wiki:'https://www.wikidex.net/wiki/Aerodactyl', rows:[
-    {id:'aerodactyl', label:null, tag:null, spe:130, unburden:false, weatherAbility:null,
-     ability:'Unnerve', abilityIsSpeed:false},
-    {id:'aerodactyl-mega', label:'Mega', tag:'vm', spe:150, unburden:false, weatherAbility:null,
-     ability:'Tough Claws', abilityIsSpeed:false}
+    {id:'aerodactyl', varLabel:null, isMega:false, spe:130, unburden:false, weatherAbility:null, ability:'Unnerve'},
+    {id:'aerodactyl-mega', varLabel:'Mega', isMega:true, spe:150, unburden:false, weatherAbility:null, ability:'Tough Claws'}
   ]},
   {rank:8, name:'Charizard', uso:'19.32%', wiki:'https://www.wikidex.net/wiki/Charizard', rows:[
-    {id:'charizard', label:null, tag:null, spe:100, unburden:false, weatherAbility:null,
-     ability:'Blaze', abilityIsSpeed:false},
-    {id:'charizard-mx', label:'Mega X', tag:'vm', spe:100, unburden:false, weatherAbility:null,
-     ability:'Tough Claws', abilityIsSpeed:false},
-    {id:'charizard-my', label:'Mega Y', tag:'vm', spe:100, unburden:false, weatherAbility:null,
-     ability:'Drought', abilityIsSpeed:false}
+    {id:'charizard', varLabel:null, isMega:false, spe:100, unburden:false, weatherAbility:null, ability:'Blaze'},
+    {id:'charizard-mx', varLabel:'Mega X', isMega:true, spe:100, unburden:false, weatherAbility:null, ability:'Tough Claws'},
+    {id:'charizard-my', varLabel:'Mega Y', isMega:true, spe:100, unburden:false, weatherAbility:null, ability:'Drought'}
   ]},
   {rank:9, name:'Rotom-Wash', uso:'18.37%', wiki:'https://www.wikidex.net/wiki/Rotom', rows:[
-    {id:'rotom-wash', label:null, tag:null, spe:86, unburden:false, weatherAbility:null,
-     ability:'Levitate', abilityIsSpeed:false}
+    {id:'rotom-wash', varLabel:null, isMega:false, spe:86, unburden:false, weatherAbility:null, ability:'Levitate'}
   ]},
   {rank:10, name:'Floette-Eternal', uso:'16.91%', wiki:'https://www.wikidex.net/wiki/Floette', rows:[
-    {id:'floette', label:null, tag:null, spe:92, unburden:false, weatherAbility:null,
-     ability:'Flower Veil', abilityIsSpeed:false},
-    {id:'floette-mega', label:'Mega', tag:'vm', spe:102, unburden:false, weatherAbility:null,
-     ability:'Symbiosis', abilityIsSpeed:false}
+    {id:'floette', varLabel:null, isMega:false, spe:92, unburden:false, weatherAbility:null, ability:'Flower Veil'},
+    {id:'floette-mega', varLabel:'Mega', isMega:true, spe:102, unburden:false, weatherAbility:null, ability:'Symbiosis'}
   ]},
   {rank:11, name:'Milotic', uso:'16.31%', wiki:'https://www.wikidex.net/wiki/Milotic', rows:[
-    {id:'milotic', label:null, tag:null, spe:81, unburden:false, weatherAbility:null,
-     ability:'Competitive', abilityIsSpeed:false}
+    {id:'milotic', varLabel:null, isMega:false, spe:81, unburden:false, weatherAbility:null, ability:'Competitive'}
   ]},
   {rank:12, name:'Tyranitar', uso:'14.08%', wiki:'https://www.wikidex.net/wiki/Tyranitar', rows:[
-    {id:'tyranitar', label:null, tag:null, spe:61, unburden:false, weatherAbility:null,
-     ability:'Sand Stream', abilityIsSpeed:false},
-    {id:'tyranitar-mega', label:'Mega', tag:'vm', spe:71, unburden:false, weatherAbility:null,
-     ability:'Sand Stream', abilityIsSpeed:false}
+    {id:'tyranitar', varLabel:null, isMega:false, spe:61, unburden:false, weatherAbility:null, ability:'Sand Stream'},
+    {id:'tyranitar-mega', varLabel:'Mega', isMega:true, spe:71, unburden:false, weatherAbility:null, ability:'Sand Stream'}
   ]},
   {rank:13, name:'Farigiraf', uso:'13.69%', wiki:'https://www.wikidex.net/wiki/Farigiraf', rows:[
-    {id:'farigiraf', label:null, tag:null, spe:60, unburden:false, weatherAbility:null,
-     ability:'Cud Chew', abilityIsSpeed:false}
+    {id:'farigiraf', varLabel:null, isMega:false, spe:60, unburden:false, weatherAbility:null, ability:'Cud Chew'}
   ]},
   {rank:14, name:'Pelipper', uso:'12.90%', wiki:'https://www.wikidex.net/wiki/Pelipper', rows:[
-    {id:'pelipper', label:null, tag:null, spe:65, unburden:false, weatherAbility:null,
-     ability:'Drizzle', abilityIsSpeed:false}
+    {id:'pelipper', varLabel:null, isMega:false, spe:65, unburden:false, weatherAbility:null, ability:'Drizzle'}
   ]},
   {rank:15, name:'Whimsicott', uso:'12.65%', wiki:'https://www.wikidex.net/wiki/Whimsicott', rows:[
-    {id:'whimsicott', label:null, tag:null, spe:116, unburden:false, weatherAbility:null,
-     ability:'Prankster', abilityIsSpeed:false}
+    {id:'whimsicott', varLabel:null, isMega:false, spe:116, unburden:false, weatherAbility:null, ability:'Prankster'}
   ]}
 ];
 
-// ── Multiplier calculation ─────────────────────────────────
 function calcMult(row) {
   let mult = row.unburden ? 2 : 1;
   const mods = [...activeMods];
@@ -569,24 +544,21 @@ function calcMult(row) {
     const bm = parseFloat(btn?.dataset.mult||1);
     if(WEATHER_MODS.includes(mod)) {
       if(row.weatherAbility===mod) mult *= bm;
-    } else {
-      mult *= bm;
-    }
+    } else { mult *= bm; }
   });
   return mult;
 }
 
-function hasWeatherBoost(row) {
-  return [...activeMods].some(m=>WEATHER_MODS.includes(m)&&row.weatherAbility===m);
+function weatherIsActiveForRow(row) {
+  return [...activeMods].some(m => WEATHER_MODS.includes(m) && row.weatherAbility===m);
 }
 
-// ── HTML builders ──────────────────────────────────────────
 function speedCells(p, row) {
   const mult = calcMult(row);
   let html = '';
   NATS.forEach(nat => {
     EVS.forEach((ev, ei) => {
-      const val = spdWithStage(row.spe, ev, nat.m, mult);
+      const val = spdFinal(row.spe, ev, nat.m, mult);
       const ec = ei===0?'e0':ei===1?'e1':'';
       html += `<td><span class="${nat.nc} ${ec}">${val}</span></td>`;
     });
@@ -596,12 +568,16 @@ function speedCells(p, row) {
 
 function rowTagsHtml(row) {
   let tags = '';
-  if(row.label) tags += `<span class="vtag ${row.tag}">${row.label}</span>`;
-  if(row.ability) {
-    const cls = row.abilityIsSpeed ? 'vtag vspeed' : 'vtag vn';
-    tags += `<span class="${cls}">${row.ability}</span>`;
+  // Variant label (grey for variant, blue for mega)
+  if(row.varLabel) {
+    const cls = row.isMega ? 'vtag vm' : 'vtag vv';
+    tags += `<span class="${cls}">${row.varLabel}</span>`;
   }
-  if(hasWeatherBoost(row)) tags += `<span class="boosted-label">★ boosted</span>`;
+  // Single ability pill — grey by default, orange if weather active and applies
+  if(row.ability) {
+    const isWeatherActive = weatherIsActiveForRow(row);
+    tags += `<span class="ab${isWeatherActive?' wa':''}">${row.ability}</span>`;
+  }
   return tags;
 }
 
@@ -638,7 +614,6 @@ function cmpRowHtml(p, row, idx) {
   </tr>`;
 }
 
-// ── Build / update functions ───────────────────────────────
 function buildTop() {
   let html=''; let idx=0;
   DATA.forEach(p=>p.rows.forEach(r=>{html+=topRowHtml(p,r,idx);idx++;}));
@@ -659,7 +634,6 @@ function buildCmp() {
 }
 
 function rebuild() { buildTop(); buildCmp(); }
-
 function toggleCmp(id){cmpSet.has(id)?cmpSet.delete(id):cmpSet.add(id);rebuild();}
 function removeCmp(id){cmpSet.delete(id);rebuild();}
 function clearCmp(){cmpSet.clear();rebuild();}
@@ -672,16 +646,14 @@ function filterTop(){
   document.getElementById('cnt').textContent=v+' result'+(v!==1?'s':'');
 }
 
-// ── Modifier controls ──────────────────────────────────────
-function toggleMod(btn) {
-  const m = btn.dataset.m;
-  if(m==='base') {
+function toggleMod(btn){
+  const m=btn.dataset.m;
+  if(m==='base'){
     activeMods.clear(); activeMods.add('base');
     document.querySelectorAll('.fb[data-m]').forEach(b=>b.classList.remove('on'));
     btn.classList.add('on');
   } else {
-    if(activeMods.has(m)){
-      activeMods.delete(m); btn.classList.remove('on');
+    if(activeMods.has(m)){activeMods.delete(m);btn.classList.remove('on');
       if(activeMods.size===0){activeMods.add('base');document.querySelector('.fb[data-m="base"]').classList.add('on');}
     } else {
       activeMods.delete('base'); document.querySelector('.fb[data-m="base"]').classList.remove('on');
@@ -691,49 +663,35 @@ function toggleMod(btn) {
   updateHint(); rebuild();
 }
 
-function resetMods() {
+function resetMods(){
   activeMods.clear(); activeMods.add('base');
   document.querySelectorAll('.fb[data-m]').forEach(b=>b.classList.remove('on'));
   document.querySelector('.fb[data-m="base"]').classList.add('on');
-  statStage = 0;
-  updateStageUI();
-  updateHint(); rebuild();
+  statStage=0; updateStageUI(); updateHint(); rebuild();
 }
 
-function updateHint() {
-  const parts = [...activeMods].map(m=>MOD_NAMES[m]||m);
+function updateHint(){
+  const parts=[...activeMods].map(m=>MOD_NAMES[m]||m);
   if(statStage!==0) parts.push(`Stage ${statStage>0?'+':''}${statStage} (×${stageMult(statStage).toFixed(2)})`);
-  document.getElementById('mod-hint').textContent = parts.join(' + ');
+  document.getElementById('mod-hint').textContent=parts.join(' + ');
 }
 
-// ── Stat Stage controls ────────────────────────────────────
-function changeStage(delta) {
-  statStage = Math.max(-6, Math.min(6, statStage + delta));
-  updateStageUI();
-  updateHint();
-  rebuild();
+function changeStage(delta){
+  statStage=Math.max(-6,Math.min(6,statStage+delta));
+  updateStageUI(); updateHint(); rebuild();
+}
+function updateStageUI(){
+  const disp=document.getElementById('stage-display');
+  const lbl=document.getElementById('stage-mult-label');
+  const sm=stageMult(statStage);
+  disp.textContent=statStage>0?'+'+statStage:statStage;
+  disp.className='stage-val'+(statStage>0?' positive':statStage<0?' negative':'');
+  lbl.textContent=statStage===0?'no change':(statStage>0?`×${sm.toFixed(2)} (boosted)`:`×${sm.toFixed(2)} (dropped)`);
+  document.getElementById('stage-minus').disabled=statStage<=-6;
+  document.getElementById('stage-plus').disabled=statStage>=6;
 }
 
-function updateStageUI() {
-  const disp = document.getElementById('stage-display');
-  const label = document.getElementById('stage-mult-label');
-  const minusBtn = document.getElementById('stage-minus');
-  const plusBtn = document.getElementById('stage-plus');
-  const sm = stageMult(statStage);
-  disp.textContent = statStage > 0 ? '+'+statStage : statStage;
-  disp.className = 'stage-val' + (statStage>0?' positive':statStage<0?' negative':'');
-  if(statStage===0) label.textContent='no change';
-  else if(statStage>0) label.textContent=`×${sm.toFixed(2)} (boosted)`;
-  else label.textContent=`×${sm.toFixed(2)} (dropped)`;
-  minusBtn.disabled = statStage <= -6;
-  plusBtn.disabled  = statStage >=  6;
-}
-
-// ── Init ───────────────────────────────────────────────────
-updateStageUI();
-buildTop();
-buildCmp();
-filterTop();
+updateStageUI(); buildTop(); buildCmp(); filterTop();
 </script>
 </body>
 </html>
